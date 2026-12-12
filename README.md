@@ -19,21 +19,32 @@ Debug launch arguments: `-demo` (sample data), `-empty`, `-pro`, `-fakeprices`, 
 
 ## Layout
 
-- `CountedKit/`: `CountedCore`, pure logic (tip-out rules, shift maths, summaries, insights, pace, year report, CSV).
-- `App/`: SwiftUI screens, StoreKit 2 subscriptions (`ProStore`), reminders, PDF report.
+- `CountedKit/`: `CountedCore`, pure logic (tip-out rules, shift maths, summaries, insights, pace, year report, CSV, sync merge, widget snapshot).
+- `App/`: SwiftUI screens, subscriptions (`ProStore`, RevenueCat with StoreKit 2 fallback), reminders, PDF report, iCloud sync (`CloudSync`).
+- `Widget/`: WidgetKit extension (data shared through the App Group file `widget.json`).
+- `Localization/` and `Tools/l10n.py`: string-catalog pipeline (extract, translate, apply, check, merge).
 - `Tools/make_icon.swift`: draws the 1024 px app icon.
+
+## Languages
+
+14: en, es, pt-BR, fr, de, it, nl, sv, da, nb, fi, ja, ko, vi. Translations were produced by a model and are not yet reviewed by native speakers.
 
 ## Free and Pro
 
 Free: log shifts, one job, tip-out rules, week and month totals and chart, daily reminder.
-Pro (subscription, no free trial): year-end PDF and CSV export, several jobs, insights, monthly goal and pace, CSV import.
-Product IDs: `com.ngatrinh.counted.pro.yearly` (target $17.99) and `com.ngatrinh.counted.pro.monthly` (target $2.99).
+Pro (subscription, no free trial): year-end PDF and CSV export, several jobs, insights, monthly goal and pace, CSV import, iCloud sync.
+
+## Store setup (done 2026-12-12)
+
+- Bundle `com.ngatrinh.counted`, widget `com.ngatrinh.counted.widgets`, App Group `group.com.ngatrinh.counted`.
+- App Store Connect app 6846282325, subscription group "Counted Pro": `com.ngatrinh.counted.pro.yearly` ($17.99) and `com.ngatrinh.counted.pro.monthly` ($2.99), 174 countries (China mainland excluded), en-US names, no intro offer.
+- RevenueCat project 5833af02, app appc8132fb00e; entitlement `counted_pro`; offering `default` with `$rc_annual` and `$rc_monthly`. SDK keys are in `project.yml` (Debug test key, Release App Store key).
+- Build 1.0 (1) uploaded to TestFlight.
 
 ## Not done yet
 
-- App Store Connect record, subscription group with both products and their localizations, screenshots, listing text, privacy answers.
-- Localization (Vietnamese, Spanish): all strings are English literals today.
-- Widget, iCloud sync and dark theme (on the design canvas or backlog, not built; the paywall only lists what exists).
+- Subscription review screenshot, App Store screenshots, listing text and privacy answers for the 14 locales.
+- Not tested on a real device: sandbox purchase, iCloud sync between two devices, widget, reminders, CSV file picker.
+- RevenueCat App Store Connect API key (in-app purchase key) is not configured, so RevenueCat cannot import or verify products from the store.
 - Check the tip-tax wording against IRS.gov/tippedoccupations before release; the app must never say who qualifies.
-- Competitor pricing was not checked; ServerLife, TipTracker and Just The Tips (which already has Vietnamese and Spanish) are free.
 - Trademark check for the name "Counted".
