@@ -18,7 +18,14 @@ final class AppModel {
     var showsPaywall = false
     var showsSettings = false
     var logTarget: LogTarget?
-    let pro = ProStore()
+    let pro = ProStore(apiKey: Bundle.main.object(forInfoDictionaryKey: "RevenueCatAPIKey") as? String)
+    @ObservationIgnored private let cloud = CloudSync()
+    private(set) var syncStatus: CloudSync.Status = .off
+    /// Whether Pro users want iCloud sync; on by default.
+    var syncEnabled: Bool = UserDefaults.standard.object(forKey: "syncEnabled") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(syncEnabled, forKey: "syncEnabled"); updateSync() }
+    }
+    @ObservationIgnored private var isDebugData = false
     let calendar = Calendar.current
 
     @ObservationIgnored private let store: LedgerStore
@@ -29,16 +36,19 @@ final class AppModel {
     init() {
         var store = LedgerStore()
         var ledger = store.load() ?? Ledger()
+        var debugData = false
         #if DEBUG
         let args = ProcessInfo.processInfo.arguments
         if args.contains("-demo") || args.contains("-empty") {
             // Launch arguments use their own file so they never touch real data.
             store = LedgerStore(fileName: "debug-ledger.json")
+            debugData = true
             ledger = args.contains("-demo") ? Demo.ledger(today: Date(), calendar: .current) : Ledger()
         }
         #endif
         self.store = store
         self.ledger = ledger
+        self.isDebugData = debugData
         #if DEBUG
         let args2 = ProcessInfo.processInfo.arguments
         if args2.contains("-pro") { pro.forcePro(true) }
@@ -50,7 +60,38 @@ final class AppModel {
     }
 
     func start() {
+        pro.onChange = { [weak self] _ in self?.proChanged() }
         pro.start()
+        cloud.onRemoteChange = { [weak self] merged in
+            guard let self else { return }
+            ledger = merged
+            store.save(merged)
+            publishWidget()
+            syncStatus = cloud.status
+        }
+        publishWidget()
+        updateSync()
+    }
+
+    private func proChanged() {
+        publishWidget()
+        updateSync()
+    }
+
+    /// Starts or stops iCloud sync: Pro, switched on, and not a debug data set.
+    private func updateSync() {
+        if isPro && syncEnabled && !isDebugData {
+            cloud.start { [weak self] in self?.ledger ?? Ledger() }
+            cloud.push(ledger)
+        } else {
+            cloud.stop()
+        }
+        syncStatus = cloud.status
+    }
+
+    private func publishWidget() {
+        guard !isDebugData else { return }
+        WidgetBridge.publish(ledger.widgetSnapshot(now: Date(), calendar: calendar, isPro: isPro, currencyCode: Double.currencyCode))
     }
 
     // MARK: Periods
@@ -71,19 +112,20 @@ final class AppModel {
 
     // MARK: Changes
 
-    private func commit() { store.save(ledger) }
+    private func commit() {
+        store.save(ledger)
+        publishWidget()
+        if isPro && syncEnabled && !isDebugData { cloud.push(ledger); syncStatus = cloud.status }
+    }
 
     func save(_ shift: Shift) { ledger.save(shift); commit() }
     func delete(shift id: UUID) { ledger.delete(shift: id); commit() }
 
-    func save(job: Job) {
-        if let i = ledger.jobs.firstIndex(where: { $0.id == job.id }) { ledger.jobs[i] = job } else { ledger.jobs.append(job) }
-        commit()
-    }
+    func save(job: Job) { ledger.save(job: job); commit() }
 
     func delete(job id: UUID) { ledger.delete(job: id); commit() }
 
-    func setGoal(_ goal: Double?) { ledger.settings.monthlyGoal = goal; commit() }
+    func setGoal(_ goal: Double?) { ledger.setGoal(goal); commit() }
 
     func setReminder(minutes: Int?) async {
         if minutes != nil, await notifier.requestAuthorization() == false {

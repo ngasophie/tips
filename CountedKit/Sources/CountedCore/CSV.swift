@@ -2,7 +2,7 @@ import Foundation
 
 /// Export and import of shifts as CSV, one row per shift.
 public enum CSV {
-    public static let header = ["date", "job", "shift", "card_tips", "cash_tips", "tip_out", "sales", "hours", "hourly_wage", "note"]
+    public static let header = ["date", "job", "position", "shift", "card_tips", "cash_tips", "tip_out", "sales", "hours", "hourly_wage", "note"]
 
     static func formatter(_ calendar: Calendar) -> DateFormatter {
         let f = DateFormatter()
@@ -27,7 +27,7 @@ public enum CSV {
         let list = (shifts ?? ledger.shifts).sorted { $0.date < $1.date }
         var lines = [header.joined(separator: ",")]
         for s in list {
-            let row = [f.string(from: s.date), ledger.jobName(s.jobID), s.kind.rawValue, number(s.cardTips), number(s.cashTips),
+            let row = [f.string(from: s.date), ledger.jobName(s.jobID), s.position, s.kind.rawValue, number(s.cardTips), number(s.cashTips),
                        number(s.tipOut), number(s.sales), number(s.hours), number(s.wage), s.note]
             lines.append(row.map(quote).joined(separator: ","))
         }
@@ -74,7 +74,7 @@ public enum CSV {
         let names = head.map { $0.trimmingCharacters(in: .whitespaces).lowercased().replacingOccurrences(of: " ", with: "_") }
         func col(_ keys: String...) -> Int? { keys.lazy.compactMap { names.firstIndex(of: $0) }.first }
         guard let dateCol = col("date") else { return ImportResult(added: 0, skipped: max(0, rows.count - 1)) }
-        let jobCol = col("job"), kindCol = col("shift", "kind")
+        let jobCol = col("job"), positionCol = col("position", "role"), kindCol = col("shift", "kind")
         let cardCol = col("card_tips", "card"), cashCol = col("cash_tips", "cash")
         let outCol = col("tip_out", "tipout"), salesCol = col("sales")
         let hoursCol = col("hours"), wageCol = col("hourly_wage", "wage"), noteCol = col("note", "notes")
@@ -90,13 +90,14 @@ public enum CSV {
             let name = jobName.isEmpty ? (ledger.jobs.first?.name ?? "My job") : jobName
             let jobID: UUID
             if let j = ledger.jobs.first(where: { $0.name.lowercased() == name.lowercased() }) { jobID = j.id } else {
-                let j = Job(name: name, wage: num(r, wageCol))
+                let j = Job(name: name, wage: num(r, wageCol), modified: Date())
                 ledger.jobs.append(j)
                 jobID = j.id
             }
             ledger.shifts.append(Shift(jobID: jobID, date: date, kind: ShiftKind(rawValue: value(r, kindCol).lowercased()) ?? .other,
                                        cardTips: num(r, cardCol), cashTips: num(r, cashCol), sales: num(r, salesCol),
-                                       tipOut: num(r, outCol), hours: num(r, hoursCol), wage: num(r, wageCol), note: value(r, noteCol)))
+                                       tipOut: num(r, outCol), hours: num(r, hoursCol), wage: num(r, wageCol), note: value(r, noteCol),
+                                       position: value(r, positionCol).trimmingCharacters(in: .whitespaces), modified: Date()))
             added += 1
         }
         return ImportResult(added: added, skipped: skipped)

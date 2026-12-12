@@ -3,7 +3,17 @@ import CountedCore
 
 /// Name, wage and tip-out rule of one job.
 struct JobEditor: View {
-    enum RuleKind: String, CaseIterable { case none = "None", sales = "% of sales", tips = "% of tips", fixed = "Fixed" }
+    enum RuleKind: CaseIterable {
+        case none, sales, tips, fixed
+        var title: LocalizedStringKey {
+            switch self {
+            case .none: "None"
+            case .sales: "Percent of sales"
+            case .tips: "Percent of tips"
+            case .fixed: "Fixed"
+            }
+        }
+    }
 
     let job: Job
     let isNew: Bool
@@ -14,6 +24,7 @@ struct JobEditor: View {
     @State private var wage: String
     @State private var kind: RuleKind
     @State private var value: String
+    @State private var positions: String
 
     init(job: Job, isNew: Bool, onSave: @escaping (Job) -> Void) {
         self.job = job
@@ -21,6 +32,7 @@ struct JobEditor: View {
         self.onSave = onSave
         _name = State(initialValue: isNew ? "" : job.name)
         _wage = State(initialValue: job.wage == 0 ? "" : String(job.wage))
+        _positions = State(initialValue: job.positions.joined(separator: ", "))
         func text(_ v: Double) -> String { v == v.rounded() ? String(Int(v)) : String(v) }
         switch job.tipOut {
         case .none: _kind = State(initialValue: .none); _value = State(initialValue: "")
@@ -53,7 +65,10 @@ struct JobEditor: View {
                     }
                 }
                 Section {
-                    Picker("Tip-out", selection: $kind) { ForEach(RuleKind.allCases, id: \.self) { Text($0.rawValue).tag($0) } }
+                    TextField("Server, Bartender, Host", text: $positions)
+                } header: { Text("Positions") } footer: { Text("Optional. Separate roles with commas; you pick one when you close out a shift.") }
+                Section {
+                    Picker("Tip-out", selection: $kind) { ForEach(RuleKind.allCases, id: \.self) { Text($0.title).tag($0) } }
                     if kind != .none {
                         HStack {
                             Text(kind == .fixed ? "Amount per shift" : "Percent")
@@ -73,6 +88,7 @@ struct JobEditor: View {
                         j.name = name.trimmingCharacters(in: .whitespaces)
                         j.wage = num(wage)
                         j.tipOut = rule
+                        j.positions = positions.split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
                         onSave(j)
                         dismiss()
                     }.disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)

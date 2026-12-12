@@ -46,19 +46,19 @@ struct InsightsView: View {
     private func bestCard(_ best: BestShift) -> some View {
         VStack(alignment: .leading, spacing: 6) {
             Text("Best shift · last 90 days").font(.ui(.footnote, .heavy)).textCase(.uppercase).tracking(0.5).foregroundStyle(Tokens.brass)
-            Text("\(weekdayName(best.weekday)) \(best.kind.rawValue)").font(.ui(.title2, .heavy))
+            Text(String(localized: "\(weekdayName(best.weekday)) \(best.kind.name)")).font(.ui(.title2, .heavy))
             Group {
                 if let multiple = best.multiple, let weak = best.weakest {
-                    Text("Averages \(best.average.moneyWhole) a shift, about \(multiple.formatted(.number.precision(.fractionLength(0...1))))× your \(weekdayName(weak.weekday)) \(weak.kind.rawValue) (\(weak.average.moneyWhole)).")
+                    Text("Averages \(best.average.moneyWhole) a shift, about \(multiple.formatted(.number.precision(.fractionLength(0...1))))× your \(weekdayName(weak.weekday)) \(weak.kind.name) (\(weak.average.moneyWhole)).")
                 } else {
                     Text("Averages \(best.average.moneyWhole) a shift over \(best.count) shifts.")
                 }
             }.font(.ui(.subheadline))
         }
-        .foregroundStyle(Tokens.paper)
+        .foregroundStyle(Tokens.cream)
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Tokens.ink, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .background(Tokens.hero, in: RoundedRectangle(cornerRadius: 18, style: .continuous))
     }
 
     private func weekdayChart(_ averages: [WeekdayAverage]) -> some View {

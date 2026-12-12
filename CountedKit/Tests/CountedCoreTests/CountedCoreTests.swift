@@ -172,3 +172,90 @@ final class CountedCoreTests: XCTestCase {
         XCTAssertGreaterThan(l.shifts.count, 60)
     }
 }
+
+final class SyncTests: XCTestCase {
+    let t0 = Date(timeIntervalSince1970: 1_800_000_000)
+    func at(_ s: Double) -> Date { t0.addingTimeInterval(s) }
+
+    func ledger(_ job: Job) -> Ledger { Ledger(jobs: [job]) }
+
+    func testNewestVersionOfAShiftWins() {
+        let job = Job(name: "A")
+        var a = ledger(job), b = ledger(job)
+        let s = Shift(jobID: job.id, date: at(0), cashTips: 10)
+        a.save(s, now: at(1))
+        var edited = s; edited.cashTips = 99
+        b.save(edited, now: at(5))
+        XCTAssertEqual(a.merged(with: b).shifts[0].cashTips, 99)
+        XCTAssertEqual(b.merged(with: a).shifts[0].cashTips, 99)
+    }
+
+    func testShiftsAddedOnTwoDevicesBothSurvive() {
+        let job = Job(name: "A")
+        var a = ledger(job), b = ledger(job)
+        a.save(Shift(jobID: job.id, date: at(0), cashTips: 1), now: at(1))
+        b.save(Shift(jobID: job.id, date: at(10), cashTips: 2), now: at(2))
+        XCTAssertEqual(a.merged(with: b).shifts.count, 2)
+        XCTAssertEqual(a.merged(with: b), b.merged(with: a))
+    }
+
+    func testARemovalBeatsAnOlderCopyButNotANewerEdit() {
+        let job = Job(name: "A")
+        var a = ledger(job)
+        let s = Shift(jobID: job.id, date: at(0), cashTips: 10)
+        a.save(s, now: at(1))
+        var b = a
+        a.delete(shift: s.id, now: at(5))
+        XCTAssertTrue(a.merged(with: b).shifts.isEmpty)
+        XCTAssertTrue(b.merged(with: a).shifts.isEmpty)
+        var edited = s; edited.cashTips = 50
+        b.save(edited, now: at(9))   // edited after the removal
+        XCTAssertEqual(a.merged(with: b).shifts.count, 1)
+    }
+
+    func testDeletingAJobOnOneDeviceRemovesItsShiftsEverywhere() {
+        let a1 = Job(name: "A"), b1 = Job(name: "B")
+        var x = Ledger(jobs: [a1, b1])
+        x.save(Shift(jobID: b1.id, date: at(0), cashTips: 5), now: at(1))
+        var y = x
+        x.delete(job: b1.id, now: at(4))
+        let m = y.merged(with: x)
+        XCTAssertEqual(m.jobs.map(\.name), ["A"])
+        XCTAssertTrue(m.shifts.isEmpty)
+        y.settings.reminderMinutes = 60
+        XCTAssertEqual(y.merged(with: x).settings.reminderMinutes, 60)   // reminder stays per device
+    }
+
+    func testGoalFromTheNewerDeviceWins() {
+        let job = Job(name: "A")
+        var a = ledger(job), b = ledger(job)
+        a.setGoal(1000, now: at(1))
+        b.setGoal(2000, now: at(2))
+        XCTAssertEqual(a.merged(with: b).settings.monthlyGoal, 2000)
+        XCTAssertEqual(b.merged(with: a).settings.monthlyGoal, 2000)
+    }
+
+    func testOldDataWithoutNewFieldsStillDecodes() throws {
+        let id = UUID().uuidString, jid = UUID().uuidString
+        let json = #"{"jobs":[{"id":"\#(jid)","name":"A","wage":5,"tipOut":{"none":{}}}],"shifts":[{"id":"\#(id)","jobID":"\#(jid)","date":700000000,"kind":"dinner","cardTips":10,"cashTips":5,"sales":0,"tipOut":0,"hours":4,"wage":5,"note":""}],"settings":{}}"#
+        let l = try JSONDecoder().decode(Ledger.self, from: Data(json.utf8))
+        XCTAssertEqual(l.shifts[0].position, "")
+        XCTAssertEqual(l.jobs[0].positions, [])
+    }
+
+    func testWidgetSnapshotCountsTheCurrentWeekAndMonth() {
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(identifier: "UTC")!; cal.firstWeekday = 2
+        let job = Job(name: "A", wage: 5)
+        var l = ledger(job)
+        func day(_ d: Int) -> Date { cal.date(from: DateComponents(year: 2026, month: 12, day: d))! }
+        l.save(Shift(jobID: job.id, date: day(8), cashTips: 100, hours: 5, wage: 5))
+        l.save(Shift(jobID: job.id, date: day(2), cashTips: 50))   // earlier week, same month
+        l.setGoal(3000)
+        let snap = l.widgetSnapshot(now: day(10), calendar: cal, isPro: true, currencyCode: "USD")
+        XCTAssertEqual(snap.weekNet, 100)
+        XCTAssertEqual(snap.weekPerHour, 25)
+        XCTAssertEqual(snap.monthNet, 150)
+        XCTAssertEqual(snap.monthGoal, 3000)
+    }
+}

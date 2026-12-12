@@ -30,8 +30,7 @@ struct PeriodView: View {
         NavigationStack {
             List {
                 Group {
-                    HeroCard(caption: "Tips take-home · \(summary.shifts) \(summary.shifts == 1 ? "shift" : "shifts")",
-                             amount: summary.net, detail: detail(summary))
+                    HeroCard(caption: "Tips take-home", amount: summary.net, detail: detail(summary))
                     if period == .month { goalCard(summary) }
                     if summary.shifts > 0 { chart }
                     if shifts.isEmpty { empty } else {
@@ -56,8 +55,8 @@ struct PeriodView: View {
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItemGroup(placement: .topBarLeading) {
-                    Button { offset -= 1 } label: { Image(systemName: "chevron.left") }.accessibilityLabel(period == .week ? "Previous week" : "Previous month")
-                    Button { offset += 1 } label: { Image(systemName: "chevron.right") }.disabled(offset >= 0).accessibilityLabel(period == .week ? "Next week" : "Next month")
+                    Button { offset -= 1 } label: { Image(systemName: "chevron.left") }.accessibilityLabel(period == .week ? String(localized: "Previous week") : String(localized: "Previous month"))
+                    Button { offset += 1 } label: { Image(systemName: "chevron.right") }.disabled(offset >= 0).accessibilityLabel(period == .week ? String(localized: "Next week") : String(localized: "Next month"))
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { model.showsSettings = true } label: { Image(systemName: "gearshape") }.accessibilityLabel("Settings")
@@ -67,8 +66,8 @@ struct PeriodView: View {
     }
 
     private func detail(_ s: Summary) -> String? {
-        guard let perHour = s.perHour else { return nil }
-        return "\(perHour.money) / hr incl. wage · \(s.hours.hoursText) h"
+        guard let perHour = s.perHour else { return String(localized: "Shifts: \(s.shifts)") }
+        return String(localized: "\(perHour.money) / hr incl. wage · \(s.hours.hoursText) h") + " · " + String(localized: "Shifts: \(s.shifts)")
     }
 
     @ViewBuilder private func goalCard(_ s: Summary) -> some View {
@@ -110,9 +109,13 @@ struct PeriodView: View {
     private var empty: some View {
         Card {
             VStack(spacing: 8) {
-                Text(offset == 0 ? "Nothing logged yet" : "No shifts in this period").font(.ui(.headline, .heavy))
-                Text(offset == 0 ? "Tap the orange + after your next shift." : "Use the arrows to look at another period.")
-                    .font(.ui(.subheadline)).foregroundStyle(Tokens.muted).multilineTextAlignment(.center)
+                if offset == 0 {
+                    Text("Nothing logged yet").font(.ui(.headline, .heavy))
+                    Text("Tap the orange + after your next shift.").font(.ui(.subheadline)).foregroundStyle(Tokens.muted).multilineTextAlignment(.center)
+                } else {
+                    Text("No shifts in this period").font(.ui(.headline, .heavy))
+                    Text("Use the arrows to look at another period.").font(.ui(.subheadline)).foregroundStyle(Tokens.muted).multilineTextAlignment(.center)
+                }
             }.frame(maxWidth: .infinity)
         }
     }
@@ -143,8 +146,9 @@ struct ShiftRow: View {
     private var subtitle: String {
         var parts: [String] = []
         if showJob { parts.append(jobName) }
-        parts.append(shift.kind.rawValue.capitalized)
-        if shift.hours > 0 { parts.append("\(shift.hours.hoursText) h") }
+        if !shift.position.isEmpty { parts.append(shift.position) }
+        parts.append(shift.kind.name)
+        if shift.hours > 0 { parts.append(String(localized: "\(shift.hours.hoursText) h")) }
         return parts.joined(separator: " · ")
     }
 }

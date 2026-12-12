@@ -29,7 +29,7 @@ struct YearView: View {
                                     Text("By job").font(.ui(.footnote, .heavy)).textCase(.uppercase).tracking(0.5).foregroundStyle(Tokens.muted).padding(.top, 4)
                                     ForEach(Array(report.byJob.enumerated()), id: \.offset) { i, job in
                                         if i > 0 { Divider() }
-                                        AmountRow(label: job.name, value: job.summary.net.money)
+                                        AmountRow(verbatim: job.name, value: job.summary.net.money)
                                     }
                                 }
                             }
@@ -37,7 +37,7 @@ struct YearView: View {
                         Text("Totals come from the shifts you logged. Check them against your W-2, 1099 and Form 4137 before you file. This is not tax advice.")
                             .font(.ui(.footnote)).foregroundStyle(Tokens.muted)
                             .padding(14).frame(maxWidth: .infinity, alignment: .leading)
-                            .background(Color(hex: 0xE9E2CF), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                            .background(Tokens.note, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
                         exportButtons
                     } else {
                         Card {

@@ -23,13 +23,13 @@ struct SettingsView: View {
                             HStack {
                                 Text(job.name).foregroundStyle(Tokens.text)
                                 Spacer()
-                                Text(job.wage > 0 ? "\(job.wage.money)/hr" : "No wage").font(.ui(.footnote)).foregroundStyle(Tokens.muted)
+                                Text(job.wage > 0 ? String(localized: "\(job.wage.money)/hr") : String(localized: "No wage")).font(.ui(.footnote)).foregroundStyle(Tokens.muted)
                             }
                         }
                         .swipeActions { if model.ledger.jobs.count > 1 { Button("Delete", role: .destructive) { model.delete(job: job.id) } } }
                     }
                     Button { model.requirePro { addingJob = Job(name: "") } } label: {
-                        Label(model.isPro ? "Add a job" : "Add a job · Pro", systemImage: "plus")
+                        Label(model.isPro ? String(localized: "Add a job") : String(localized: "Add a job · Pro"), systemImage: "plus")
                     }
                 }
                 Section {
@@ -57,7 +57,7 @@ struct SettingsView: View {
                 }
                 Section("Data") {
                     Button { model.requirePro { importing = true } } label: {
-                        Label(model.isPro ? "Import shifts from CSV" : "Import shifts from CSV · Pro", systemImage: "square.and.arrow.down")
+                        Label(model.isPro ? String(localized: "Import shifts from CSV") : String(localized: "Import shifts from CSV · Pro"), systemImage: "square.and.arrow.down")
                     }
                     if let importMessage { Text(importMessage).font(.ui(.footnote)).foregroundStyle(Tokens.muted) }
                     Button("Delete all data", role: .destructive) { confirmErase = true }
@@ -65,6 +65,10 @@ struct SettingsView: View {
                 Section("Counted Pro") {
                     if model.isPro {
                         Label("Pro is active", systemImage: "checkmark.seal.fill").foregroundStyle(Tokens.green)
+                        Toggle("iCloud sync", isOn: Bindable(model).syncEnabled)
+                        if model.syncEnabled && model.syncStatus == .tooLarge {
+                            Text("Your shifts are too many to sync with iCloud. They are still saved on this iPhone.").font(.ui(.footnote)).foregroundStyle(Tokens.tipOut)
+                        }
                         Button("Manage subscription") { openURL(URL(string: "https://apps.apple.com/account/subscriptions")!) }
                     } else {
                         Button("See Counted Pro") { model.showsPaywall = true }
@@ -90,11 +94,11 @@ struct SettingsView: View {
                 guard case .success(let url) = result else { return }
                 let scoped = url.startAccessingSecurityScopedResource()
                 defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-                guard let text = try? String(contentsOf: url, encoding: .utf8) else { importMessage = "That file could not be read."; return }
+                guard let text = try? String(contentsOf: url, encoding: .utf8) else { importMessage = String(localized: "That file could not be read."); return }
                 let r = model.importCSV(text)
                 importMessage = r.added == 0 && r.skipped > 0
-                    ? "No shifts were imported. The file needs a date column."
-                    : "Imported \(r.added) \(r.added == 1 ? "shift" : "shifts")" + (r.skipped > 0 ? ", skipped \(r.skipped)." : ".")
+                    ? String(localized: "No shifts were imported. The file needs a date column.")
+                    : String(localized: "Shifts imported: \(r.added)") + (r.skipped > 0 ? " · " + String(localized: "Skipped: \(r.skipped)") : "")
             }
             .confirmationDialog("Delete all shifts and jobs from this iPhone?", isPresented: $confirmErase, titleVisibility: .visible) {
                 Button("Delete everything", role: .destructive) { Task { await model.eraseEverything() } }

@@ -1,0 +1,1054 @@
+{
+ "strings": [
+  {
+   "id": "0",
+   "key": "%@ %@",
+   "en": "%@ %@",
+   "note": "A weekday name and a shift type, e.g. 'Saturday Dinner'.",
+   "format": true
+  },
+  {
+   "id": "1",
+   "key": "%@ / hr",
+   "en": "%@ / hr",
+   "note": "Money per hour, e.g. '$33.60 / hr'.",
+   "format": true
+  },
+  {
+   "id": "2",
+   "key": "%@ / hr incl. wage · %@ h",
+   "en": "%@ / hr incl. wage · %@ h",
+   "note": "Line under the big amount. First %@ is money per hour, second is hours worked. 'incl. wage' means including the base hourly wage. 'h' = hours.",
+   "format": true
+  },
+  {
+   "id": "3",
+   "key": "%@ a shift for this job. Change the amount to override it.",
+   "en": "%@ a shift for this job. Change the amount to override it.",
+   "note": "Hint under the tip-out field. %@ is an amount of money.",
+   "format": true
+  },
+  {
+   "id": "4",
+   "key": "%@ h",
+   "en": "%@ h",
+   "note": "Hours, e.g. '6.5 h'.",
+   "format": true
+  },
+  {
+   "id": "5",
+   "key": "%@ of %@",
+   "en": "%@ of %@",
+   "note": "Progress, e.g. '$1,200 of $3,600'.",
+   "format": true
+  },
+  {
+   "id": "6",
+   "key": "%@ of tips for this job. Change the amount to override it.",
+   "en": "%@ of tips for this job. Change the amount to override it.",
+   "note": "Hint under the tip-out field. %@ is a percentage such as 10%, already formatted.",
+   "format": true
+  },
+  {
+   "id": "7",
+   "key": "%@ of total sales for this job. Change the amount to override it.",
+   "en": "%@ of total sales for this job. Change the amount to override it.",
+   "note": "Hint under the tip-out field. %@ is a percentage such as 3%, already formatted.",
+   "format": true
+  },
+  {
+   "id": "8",
+   "key": "%@ per month",
+   "en": "%@ per month",
+   "note": "Under a yearly price: %@ is a price like '$1.50'.",
+   "format": true
+  },
+  {
+   "id": "9",
+   "key": "%@/hr",
+   "en": "%@/hr",
+   "note": "Money per hour, e.g. '$5.00/hr'.",
+   "format": true
+  },
+  {
+   "id": "10",
+   "key": "Add a job",
+   "en": "Add a job",
+   "note": "Button.",
+   "format": false
+  },
+  {
+   "id": "11",
+   "key": "Add a job · Pro",
+   "en": "Add a job · Pro",
+   "note": "Button; needs Pro.",
+   "format": false
+  },
+  {
+   "id": "12",
+   "key": "Amount per shift",
+   "en": "Amount per shift",
+   "note": "Form label.",
+   "format": false
+  },
+  {
+   "id": "13",
+   "key": "Average tips by weekday",
+   "en": "Average tips by weekday",
+   "note": "Card heading; shown in capitals.",
+   "format": false
+  },
+  {
+   "id": "14",
+   "key": "Averages %@ a shift over %lld shifts.",
+   "en": "Averages %@ a shift over %lld shifts.",
+   "note": "Insights sentence. 1st money, 2nd a count.",
+   "format": true
+  },
+  {
+   "id": "15",
+   "key": "Averages %@ a shift, about %@× your %@ %@ (%@).",
+   "en": "Averages %@ a shift, about %@× your %@ %@ (%@).",
+   "note": "Insights sentence. 1st: money, 2nd: a multiplier like 2.2, 3rd: a weekday, 4th: a shift type, 5th: money. Example: 'Averages $264 a shift, about 2.2× your Tuesday lunch ($118).' Reorder with %1$@ if needed.",
+   "format": true
+  },
+  {
+   "id": "16",
+   "key": "Best shift · last 90 days",
+   "en": "Best shift · last 90 days",
+   "note": "Caption on the Insights card; shown in capitals.",
+   "format": false
+  },
+  {
+   "id": "17",
+   "key": "Best shifts and weekday averages",
+   "en": "Best shifts and weekday averages",
+   "note": "Paywall bullet.",
+   "format": false
+  },
+  {
+   "id": "18",
+   "key": "By job",
+   "en": "By job",
+   "note": "Card heading; shown in capitals.",
+   "format": false
+  },
+  {
+   "id": "19",
+   "key": "Cancel",
+   "en": "Cancel",
+   "note": "Button.",
+   "format": false
+  },
+  {
+   "id": "20",
+   "key": "Cancel anytime",
+   "en": "Cancel anytime",
+   "note": "Under the monthly price.",
+   "format": false
+  },
+  {
+   "id": "21",
+   "key": "Card tips",
+   "en": "Card tips",
+   "note": "Tips paid by credit card.",
+   "format": false
+  },
+  {
+   "id": "22",
+   "key": "Cash tips",
+   "en": "Cash tips",
+   "note": "Tips paid in cash.",
+   "format": false
+  },
+  {
+   "id": "23",
+   "key": "Close",
+   "en": "Close",
+   "note": "Button.",
+   "format": false
+  },
+  {
+   "id": "24",
+   "key": "Close out",
+   "en": "Close out",
+   "note": "Title of the screen where a worker enters the tips of a finished shift (to 'close out' a shift at a restaurant). Short.",
+   "format": false
+  },
+  {
+   "id": "25",
+   "key": "Close out a shift",
+   "en": "Close out a shift",
+   "note": "Accessibility label of the round + button. Verb phrase.",
+   "format": false
+  },
+  {
+   "id": "26",
+   "key": "Continue",
+   "en": "Continue",
+   "note": "Purchase button.",
+   "format": false
+  },
+  {
+   "id": "27",
+   "key": "Counted Pro",
+   "en": "Counted Pro",
+   "note": "Heading. Keep 'Counted Pro'.",
+   "format": false
+  },
+  {
+   "id": "28",
+   "key": "Counted Pro is active",
+   "en": "Counted Pro is active",
+   "note": "Status. Keep 'Counted Pro'.",
+   "format": false
+  },
+  {
+   "id": "29",
+   "key": "Counted Pro looks at your last 90 days and shows which weekday and shift earn the most, and whether you are on pace for your monthly goal.",
+   "en": "Counted Pro looks at your last 90 days and shows which weekday and shift earn the most, and whether you are on pace for your monthly goal.",
+   "note": "Locked screen text.",
+   "format": false
+  },
+  {
+   "id": "30",
+   "key": "Counted keeps your shifts on this iPhone. It does not give tax advice: check your totals against your tax forms.",
+   "en": "Counted keeps your shifts on this iPhone. It does not give tax advice: check your totals against your tax forms.",
+   "note": "Footer in Settings.",
+   "format": false
+  },
+  {
+   "id": "31",
+   "key": "Daily reminder",
+   "en": "Daily reminder",
+   "note": "Setting.",
+   "format": false
+  },
+  {
+   "id": "32",
+   "key": "Data",
+   "en": "Data",
+   "note": "Settings section heading.",
+   "format": false
+  },
+  {
+   "id": "33",
+   "key": "Date",
+   "en": "Date",
+   "note": "Form label.",
+   "format": false
+  },
+  {
+   "id": "34",
+   "key": "Delete",
+   "en": "Delete",
+   "note": "Button.",
+   "format": false
+  },
+  {
+   "id": "35",
+   "key": "Delete all data",
+   "en": "Delete all data",
+   "note": "Destructive button.",
+   "format": false
+  },
+  {
+   "id": "36",
+   "key": "Delete all shifts and jobs from this iPhone?",
+   "en": "Delete all shifts and jobs from this iPhone?",
+   "note": "Confirmation title.",
+   "format": false
+  },
+  {
+   "id": "37",
+   "key": "Delete everything",
+   "en": "Delete everything",
+   "note": "Destructive confirmation button.",
+   "format": false
+  },
+  {
+   "id": "38",
+   "key": "Delete shift",
+   "en": "Delete shift",
+   "note": "Button.",
+   "format": false
+  },
+  {
+   "id": "39",
+   "key": "Delete this shift?",
+   "en": "Delete this shift?",
+   "note": "Confirmation title.",
+   "format": false
+  },
+  {
+   "id": "40",
+   "key": "Dinner",
+   "en": "Dinner",
+   "note": "Shift type.",
+   "format": false
+  },
+  {
+   "id": "41",
+   "key": "Done",
+   "en": "Done",
+   "note": "Keypad key and toolbar button. Very short.",
+   "format": false
+  },
+  {
+   "id": "42",
+   "key": "Edit job",
+   "en": "Edit job",
+   "note": "Screen title.",
+   "format": false
+  },
+  {
+   "id": "43",
+   "key": "Edit shift",
+   "en": "Edit shift",
+   "note": "Screen title.",
+   "format": false
+  },
+  {
+   "id": "44",
+   "key": "Export CSV",
+   "en": "Export CSV",
+   "note": "Button.",
+   "format": false
+  },
+  {
+   "id": "45",
+   "key": "Export PDF",
+   "en": "Export PDF",
+   "note": "Button.",
+   "format": false
+  },
+  {
+   "id": "46",
+   "key": "Export PDF and CSV · Pro",
+   "en": "Export PDF and CSV · Pro",
+   "note": "Button; the person needs Pro.",
+   "format": false
+  },
+  {
+   "id": "47",
+   "key": "Find your best shifts",
+   "en": "Find your best shifts",
+   "note": "Locked screen title.",
+   "format": false
+  },
+  {
+   "id": "48",
+   "key": "Fixed",
+   "en": "Fixed",
+   "note": "Tip-out type: a fixed amount per shift.",
+   "format": false
+  },
+  {
+   "id": "49",
+   "key": "Goal %@",
+   "en": "Goal %@",
+   "note": "Widget: monthly goal amount.",
+   "format": true
+  },
+  {
+   "id": "50",
+   "key": "Goal this month",
+   "en": "Goal this month",
+   "note": "Row label.",
+   "format": false
+  },
+  {
+   "id": "51",
+   "key": "Hourly wage",
+   "en": "Hourly wage",
+   "note": "Form label: base pay per hour before tips.",
+   "format": false
+  },
+  {
+   "id": "52",
+   "key": "Hours worked",
+   "en": "Hours worked",
+   "note": "Form label.",
+   "format": false
+  },
+  {
+   "id": "53",
+   "key": "Import shifts from CSV",
+   "en": "Import shifts from CSV",
+   "note": "Button.",
+   "format": false
+  },
+  {
+   "id": "54",
+   "key": "Import shifts from CSV · Pro",
+   "en": "Import shifts from CSV · Pro",
+   "note": "Button; needs Pro.",
+   "format": false
+  },
+  {
+   "id": "55",
+   "key": "Import shifts from a CSV file",
+   "en": "Import shifts from a CSV file",
+   "note": "Paywall bullet.",
+   "format": false
+  },
+  {
+   "id": "56",
+   "key": "Insights",
+   "en": "Insights",
+   "note": "Tab name and screen title. At most 12 characters.",
+   "format": false
+  },
+  {
+   "id": "57",
+   "key": "Insights appear after you have logged a few shifts in the last 90 days.",
+   "en": "Insights appear after you have logged a few shifts in the last 90 days.",
+   "note": "Empty state hint.",
+   "format": false
+  },
+  {
+   "id": "58",
+   "key": "Job",
+   "en": "Job",
+   "note": "Form label: the workplace.",
+   "format": false
+  },
+  {
+   "id": "59",
+   "key": "Jobs",
+   "en": "Jobs",
+   "note": "Settings section heading.",
+   "format": false
+  },
+  {
+   "id": "60",
+   "key": "Lock-screen widget",
+   "en": "Lock-screen widget",
+   "note": "Paywall bullet.",
+   "format": false
+  },
+  {
+   "id": "61",
+   "key": "Lunch",
+   "en": "Lunch",
+   "note": "Shift type.",
+   "format": false
+  },
+  {
+   "id": "62",
+   "key": "Manage subscription",
+   "en": "Manage subscription",
+   "note": "Button.",
+   "format": false
+  },
+  {
+   "id": "63",
+   "key": "Month",
+   "en": "Month",
+   "note": "Widget/tab word.",
+   "format": false
+  },
+  {
+   "id": "64",
+   "key": "Monthly",
+   "en": "Monthly",
+   "note": "Subscription length name.",
+   "format": false
+  },
+  {
+   "id": "65",
+   "key": "Monthly goal",
+   "en": "Monthly goal",
+   "note": "Label.",
+   "format": false
+  },
+  {
+   "id": "66",
+   "key": "Monthly goal and pace",
+   "en": "Monthly goal and pace",
+   "note": "Paywall bullet.",
+   "format": false
+  },
+  {
+   "id": "67",
+   "key": "Name, e.g. Blue Door Bistro",
+   "en": "Name, e.g. Blue Door Bistro",
+   "note": "Placeholder; keep the example restaurant name.",
+   "format": false
+  },
+  {
+   "id": "68",
+   "key": "Net tips",
+   "en": "Net tips",
+   "note": "Row label: tips after tip-out.",
+   "format": false
+  },
+  {
+   "id": "69",
+   "key": "New job",
+   "en": "New job",
+   "note": "Screen title.",
+   "format": false
+  },
+  {
+   "id": "70",
+   "key": "Next",
+   "en": "Next",
+   "note": "Keypad key: go to the next field. Very short.",
+   "format": false
+  },
+  {
+   "id": "71",
+   "key": "Next month",
+   "en": "Next month",
+   "note": "Accessibility label.",
+   "format": false
+  },
+  {
+   "id": "72",
+   "key": "Next week",
+   "en": "Next week",
+   "note": "Accessibility label.",
+   "format": false
+  },
+  {
+   "id": "73",
+   "key": "Next year",
+   "en": "Next year",
+   "note": "Accessibility label.",
+   "format": false
+  },
+  {
+   "id": "74",
+   "key": "No purchases were found to restore.",
+   "en": "No purchases were found to restore.",
+   "note": "Message.",
+   "format": false
+  },
+  {
+   "id": "75",
+   "key": "No shifts in %@",
+   "en": "No shifts in %@",
+   "note": "Empty state title; %@ is a year.",
+   "format": true
+  },
+  {
+   "id": "76",
+   "key": "No shifts in this period",
+   "en": "No shifts in this period",
+   "note": "Empty state title.",
+   "format": false
+  },
+  {
+   "id": "77",
+   "key": "No shifts were imported. The file needs a date column.",
+   "en": "No shifts were imported. The file needs a date column.",
+   "note": "Message.",
+   "format": false
+  },
+  {
+   "id": "78",
+   "key": "No wage",
+   "en": "No wage",
+   "note": "Shown for a job without an hourly wage.",
+   "format": false
+  },
+  {
+   "id": "79",
+   "key": "None",
+   "en": "None",
+   "note": "Picker value: nothing chosen.",
+   "format": false
+  },
+  {
+   "id": "80",
+   "key": "Not enough shifts yet",
+   "en": "Not enough shifts yet",
+   "note": "Empty state title.",
+   "format": false
+  },
+  {
+   "id": "81",
+   "key": "Note (optional)",
+   "en": "Note (optional)",
+   "note": "Placeholder of a notes field.",
+   "format": false
+  },
+  {
+   "id": "82",
+   "key": "Nothing logged yet",
+   "en": "Nothing logged yet",
+   "note": "Empty state title.",
+   "format": false
+  },
+  {
+   "id": "83",
+   "key": "On pace for",
+   "en": "On pace for",
+   "note": "Row label: projected month-end amount.",
+   "format": false
+  },
+  {
+   "id": "84",
+   "key": "Optional",
+   "en": "Optional",
+   "note": "Placeholder in an empty optional amount field.",
+   "format": false
+  },
+  {
+   "id": "85",
+   "key": "Optional. Separate roles with commas; you pick one when you close out a shift.",
+   "en": "Optional. Separate roles with commas; you pick one when you close out a shift.",
+   "note": "Footer under the positions field.",
+   "format": false
+  },
+  {
+   "id": "86",
+   "key": "Other",
+   "en": "Other",
+   "note": "Shift type.",
+   "format": false
+  },
+  {
+   "id": "87",
+   "key": "Payment is charged to your Apple ID. The subscription renews automatically at the price shown unless you cancel at least 24 hours before the period ends. Manage or cancel it in your Apple ID settings.",
+   "en": "Payment is charged to your Apple ID. The subscription renews automatically at the price shown unless you cancel at least 24 hours before the period ends. Manage or cancel it in your Apple ID settings.",
+   "note": "Legal subscription footnote on the paywall. Follow Apple's usual wording in your language; must stay accurate.",
+   "format": false
+  },
+  {
+   "id": "88",
+   "key": "Percent",
+   "en": "Percent",
+   "note": "Form label.",
+   "format": false
+  },
+  {
+   "id": "89",
+   "key": "Percent of sales",
+   "en": "Percent of sales",
+   "note": "Tip-out type: a percent of total sales.",
+   "format": false
+  },
+  {
+   "id": "90",
+   "key": "Percent of tips",
+   "en": "Percent of tips",
+   "note": "Tip-out type: a percent of tips.",
+   "format": false
+  },
+  {
+   "id": "91",
+   "key": "Please wait…",
+   "en": "Please wait…",
+   "note": "Button while a purchase is running.",
+   "format": false
+  },
+  {
+   "id": "92",
+   "key": "Position",
+   "en": "Position",
+   "note": "Role worked at a job, e.g. server or bartender.",
+   "format": false
+  },
+  {
+   "id": "93",
+   "key": "Positions",
+   "en": "Positions",
+   "note": "Section heading in the job form.",
+   "format": false
+  },
+  {
+   "id": "94",
+   "key": "Previous month",
+   "en": "Previous month",
+   "note": "Accessibility label.",
+   "format": false
+  },
+  {
+   "id": "95",
+   "key": "Previous week",
+   "en": "Previous week",
+   "note": "Accessibility label.",
+   "format": false
+  },
+  {
+   "id": "96",
+   "key": "Previous year",
+   "en": "Previous year",
+   "note": "Accessibility label.",
+   "format": false
+  },
+  {
+   "id": "97",
+   "key": "Prices could not be loaded. Check your connection and try again.",
+   "en": "Prices could not be loaded. Check your connection and try again.",
+   "note": "Error message.",
+   "format": false
+  },
+  {
+   "id": "98",
+   "key": "Privacy",
+   "en": "Privacy",
+   "note": "Link.",
+   "format": false
+  },
+  {
+   "id": "99",
+   "key": "Privacy policy",
+   "en": "Privacy policy",
+   "note": "Link.",
+   "format": false
+  },
+  {
+   "id": "100",
+   "key": "Pro",
+   "en": "Pro",
+   "note": "Screens: SettingsView.",
+   "format": false
+  },
+  {
+   "id": "101",
+   "key": "Pro is active",
+   "en": "Pro is active",
+   "note": "Status.",
+   "format": false
+  },
+  {
+   "id": "102",
+   "key": "Purchases could not be restored.",
+   "en": "Purchases could not be restored.",
+   "note": "Error message.",
+   "format": false
+  },
+  {
+   "id": "103",
+   "key": "Restore",
+   "en": "Restore",
+   "note": "Button.",
+   "format": false
+  },
+  {
+   "id": "104",
+   "key": "Restore purchases",
+   "en": "Restore purchases",
+   "note": "Button; Apple's standard wording.",
+   "format": false
+  },
+  {
+   "id": "105",
+   "key": "Save",
+   "en": "Save",
+   "note": "Button.",
+   "format": false
+  },
+  {
+   "id": "106",
+   "key": "Save shift",
+   "en": "Save shift",
+   "note": "Button.",
+   "format": false
+  },
+  {
+   "id": "107",
+   "key": "See Counted Pro",
+   "en": "See Counted Pro",
+   "note": "Button. Keep 'Counted Pro'.",
+   "format": false
+  },
+  {
+   "id": "108",
+   "key": "Server, Bartender, Host",
+   "en": "Server, Bartender, Host",
+   "note": "Placeholder: example roles, comma separated.",
+   "format": false
+  },
+  {
+   "id": "109",
+   "key": "Set a monthly goal to see your pace.",
+   "en": "Set a monthly goal to see your pace.",
+   "note": "Hint.",
+   "format": false
+  },
+  {
+   "id": "110",
+   "key": "Set goal",
+   "en": "Set goal",
+   "note": "Button.",
+   "format": false
+  },
+  {
+   "id": "111",
+   "key": "Settings",
+   "en": "Settings",
+   "note": "Accessibility label and title.",
+   "format": false
+  },
+  {
+   "id": "112",
+   "key": "Several jobs and positions, each with its own tip-out",
+   "en": "Several jobs and positions, each with its own tip-out",
+   "note": "Paywall bullet.",
+   "format": false
+  },
+  {
+   "id": "113",
+   "key": "Shift",
+   "en": "Shift",
+   "note": "Accessibility label of the Lunch/Dinner/Other picker.",
+   "format": false
+  },
+  {
+   "id": "114",
+   "key": "Shifts imported: %lld",
+   "en": "Shifts imported: %lld",
+   "note": "Message; a count.",
+   "format": true
+  },
+  {
+   "id": "115",
+   "key": "Shifts: %lld",
+   "en": "Shifts: %lld",
+   "note": "Number of shifts in the period, e.g. 'Shifts: 5'.",
+   "format": true
+  },
+  {
+   "id": "116",
+   "key": "Skipped: %lld",
+   "en": "Skipped: %lld",
+   "note": "Message; a count of skipped rows.",
+   "format": true
+  },
+  {
+   "id": "117",
+   "key": "So far",
+   "en": "So far",
+   "note": "Row label: amount earned so far this month.",
+   "format": false
+  },
+  {
+   "id": "118",
+   "key": "Tap the orange + after your next shift.",
+   "en": "Tap the orange + after your next shift.",
+   "note": "Empty state hint. 'orange +' is the round button.",
+   "format": false
+  },
+  {
+   "id": "119",
+   "key": "Tax time shouldn't be a guessing game",
+   "en": "Tax time shouldn't be a guessing game",
+   "note": "Paywall headline. Friendly; for people who earn tips and need to know their yearly total for tax.",
+   "format": false
+  },
+  {
+   "id": "120",
+   "key": "Terms",
+   "en": "Terms",
+   "note": "Link.",
+   "format": false
+  },
+  {
+   "id": "121",
+   "key": "Terms of use",
+   "en": "Terms of use",
+   "note": "Link.",
+   "format": false
+  },
+  {
+   "id": "122",
+   "key": "That file could not be read.",
+   "en": "That file could not be read.",
+   "note": "Error message.",
+   "format": false
+  },
+  {
+   "id": "123",
+   "key": "The purchase could not be verified.",
+   "en": "The purchase could not be verified.",
+   "note": "Error message.",
+   "format": false
+  },
+  {
+   "id": "124",
+   "key": "The purchase did not go through.",
+   "en": "The purchase did not go through.",
+   "note": "Error message.",
+   "format": false
+  },
+  {
+   "id": "125",
+   "key": "The purchase is waiting for approval.",
+   "en": "The purchase is waiting for approval.",
+   "note": "Message (Ask to Buy).",
+   "format": false
+  },
+  {
+   "id": "126",
+   "key": "This month",
+   "en": "This month",
+   "note": "Widget heading.",
+   "format": false
+  },
+  {
+   "id": "127",
+   "key": "This week",
+   "en": "This week",
+   "note": "Widget heading.",
+   "format": false
+  },
+  {
+   "id": "128",
+   "key": "This week: %@",
+   "en": "This week: %@",
+   "note": "Widget text (inline, short). %@ is money.",
+   "format": true
+  },
+  {
+   "id": "129",
+   "key": "Time",
+   "en": "Time",
+   "note": "Setting.",
+   "format": false
+  },
+  {
+   "id": "130",
+   "key": "Tip-out",
+   "en": "Tip-out",
+   "note": "Money a server hands to the bar, hosts or kitchen from their tips. Use the term restaurant workers use.",
+   "format": false
+  },
+  {
+   "id": "131",
+   "key": "Tip-outs paid",
+   "en": "Tip-outs paid",
+   "note": "Row label: total tip-out given in the year.",
+   "format": false
+  },
+  {
+   "id": "132",
+   "key": "Tips by day",
+   "en": "Tips by day",
+   "note": "Accessibility label of a chart.",
+   "format": false
+  },
+  {
+   "id": "133",
+   "key": "Tips for %@",
+   "en": "Tips for %@",
+   "note": "Screen title; %@ is a year such as 2026.",
+   "format": true
+  },
+  {
+   "id": "134",
+   "key": "Tips take-home",
+   "en": "Tips take-home",
+   "note": "Caption on the big card: tips the worker keeps after tip-out. Short; shown in capitals.",
+   "format": false
+  },
+  {
+   "id": "135",
+   "key": "Tips this week",
+   "en": "Tips this week",
+   "note": "Widget name.",
+   "format": false
+  },
+  {
+   "id": "136",
+   "key": "Total sales",
+   "en": "Total sales",
+   "note": "Form label: the total sales the worker rang in during the shift. Tip-out is often a percent of it.",
+   "format": false
+  },
+  {
+   "id": "137",
+   "key": "Totals come from the shifts you logged. Check them against your W-2, 1099 and Form 4137 before you file. This is not tax advice.",
+   "en": "Totals come from the shifts you logged. Check them against your W-2, 1099 and Form 4137 before you file. This is not tax advice.",
+   "note": "US tax note. Keep 'W-2', '1099' and 'Form 4137' as written. Must stay accurate: totals are the user's own entries, and the app gives no tax advice.",
+   "format": false
+  },
+  {
+   "id": "138",
+   "key": "Unlock the widget in the app",
+   "en": "Unlock the widget in the app",
+   "note": "Widget text when the person has no Pro. Short.",
+   "format": false
+  },
+  {
+   "id": "139",
+   "key": "Use the arrows to look at another period.",
+   "en": "Use the arrows to look at another period.",
+   "note": "Empty state hint.",
+   "format": false
+  },
+  {
+   "id": "140",
+   "key": "Week",
+   "en": "Week",
+   "note": "Widget/tab word.",
+   "format": false
+  },
+  {
+   "id": "141",
+   "key": "What you hand to the bar, hosts or kitchen. Counted fills it in for you when you close out.",
+   "en": "What you hand to the bar, hosts or kitchen. Counted fills it in for you when you close out.",
+   "note": "Footer under tip-out settings.",
+   "format": false
+  },
+  {
+   "id": "142",
+   "key": "Year",
+   "en": "Year",
+   "note": "Tab name. At most 12 characters.",
+   "format": false
+  },
+  {
+   "id": "143",
+   "key": "Year-end tip report as PDF and CSV",
+   "en": "Year-end tip report as PDF and CSV",
+   "note": "Paywall bullet.",
+   "format": false
+  },
+  {
+   "id": "144",
+   "key": "Yearly",
+   "en": "Yearly",
+   "note": "Subscription length name.",
+   "format": false
+  },
+  {
+   "id": "145",
+   "key": "Your shifts are too many to sync with iCloud. They are still saved on this iPhone.",
+   "en": "Your shifts are too many to sync with iCloud. They are still saved on this iPhone.",
+   "note": "Warning note.",
+   "format": false
+  },
+  {
+   "id": "146",
+   "key": "Your take-home tips this week and this month.",
+   "en": "Your take-home tips this week and this month.",
+   "note": "Widget description.",
+   "format": false
+  },
+  {
+   "id": "147",
+   "key": "Your year-end tip report builds itself from the shifts you log.",
+   "en": "Your year-end tip report builds itself from the shifts you log.",
+   "note": "Empty state hint.",
+   "format": false
+  },
+  {
+   "id": "148",
+   "key": "iCloud sync",
+   "en": "iCloud sync",
+   "note": "Toggle.",
+   "format": false
+  },
+  {
+   "id": "149",
+   "key": "iCloud sync between your devices",
+   "en": "iCloud sync between your devices",
+   "note": "Paywall bullet.",
+   "format": false
+  }
+ ]
+}

@@ -4,3 +4,6 @@ build/
 xcuserdata/
 .build/
 App/Info.plist
+App/Counted.entitlements
+Widget/Info.plist
+Widget/CountedWidgets.entitlements
